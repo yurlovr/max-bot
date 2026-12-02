@@ -1,0 +1,56 @@
+# Сборка и публикация мини-приложения на GitHub Pages.
+#
+# В настройках репозитория (Settings → Pages → Build and deployment → Source)
+# должно быть выбрано «GitHub Actions». Сайт публикуется из папки dist,
+# поэтому собранные файлы не нужно коммитить в репозиторий.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Разрешения, которые нужны actions/deploy-pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Две публикации одновременно не нужны; уже идущую не прерываем.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      # Сборка включает проверку типов (tsc -b).
+      - run: npm run build
+
+      - run: npm run lint
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
