@@ -1,0 +1,50 @@
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 32px calc(32px + env(safe-area-inset-right))
+    calc(32px + env(safe-area-inset-bottom))
+    calc(32px + env(safe-area-inset-left));
+  @media (max-width: $tablet) {
+    padding: 16px calc(16px + env(safe-area-inset-right))
+      calc(16px + env(safe-area-inset-bottom))
+      calc(16px + env(safe-area-inset-left));
+  }
+}
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.bot {
+  align-self: flex-start;
+  max-width: 800px;
+}
+.text {
+  box-shadow: inset 0 0 0 1px var(--scenario-border);
+  @include messageContainer();
+  a {
+    color: var(--scenario-red);
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+  }
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.user {
+  align-self: flex-end;
+  @include messageContainer($isDelivered: false, $isUserMessage: true);
+  & {
+    background: var(--scenario-red);
+    color: var(--Basic-Colors-BC-white);
+  }
+}
+
+.retry {
+  margin-top: 8px;
+  width: fit-content;
+}

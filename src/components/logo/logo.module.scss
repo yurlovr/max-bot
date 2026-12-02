@@ -1,0 +1,11 @@
+.logo {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--Basic-Colors-BC-white);
+  border: 2px solid var(--scenario-gold);
+  border-radius: 50%;
+  font-size: 28px;
+  line-height: 1;
+}

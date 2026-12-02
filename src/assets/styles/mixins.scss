@@ -1,0 +1,236 @@
+@use 'vars.css' as *;
+@use 'vars' as *;
+@use 'typography' as *;
+
+@mixin messageContainer($isDelivered: false, $isUserMessage: false) {
+  position: relative;
+  max-width: 800px;
+  width: fit-content;
+  border-radius: 24px;
+  background: var(--Basic-Colors-BC-white);
+  padding: 24px;
+
+  @if $isDelivered == true {
+    padding: 24px 24px calc(24px + 8px) 24px;
+  }
+
+  @if $isUserMessage == true {
+    background: var(--Custom-Colors-CC-20);
+  }
+
+  @include textStylesContent();
+
+  @media (max-width: $tablet) {
+    max-width: 70%;
+    padding: 16px;
+    border-radius: 16px;
+
+    @if $isDelivered == true {
+      padding: 16px 16px calc(16px + 8px) 16px;
+    }
+  }
+
+  @media (max-width: $mobile) {
+    max-width: 100%;
+  }
+}
+
+@mixin ellipsis($lineCount) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: $lineCount;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+}
+
+@mixin textStylesContent() {
+  color: var(--Custom-Colors-CC-110);
+  word-break: break-word;
+  @include Large--Title-2;
+
+  & > *:first-child {
+    margin-top: 0;
+  }
+  & > *:last-child {
+    margin-bottom: 0;
+    ul,
+    ol,
+    li,
+    p {
+      margin-bottom: 0;
+    }
+  }
+
+  h2 {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    @include Large--Title-1;
+  }
+
+  h3 {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  p {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+  ul,
+  ol {
+    display: block;
+    margin-block: 16px;
+    margin-inline: 0;
+  }
+
+  // Отступ между элементами списка только для первого уровня вложенности
+  & > ul > li,
+  & > ol > li {
+    margin-block: 16px;
+  }
+
+  // Вертикальный отступ для вложенных списков
+  li > ul,
+  li > ol {
+    margin-top: 16px;
+  }
+
+  // Избгеаем лишних отступов для параграфов внутри li
+  li > p {
+    margin: 0;
+  }
+
+  ul {
+    padding-inline-start: 12px;
+    list-style: none;
+    & > li {
+      position: relative;
+      padding-left: 18px;
+
+      &::before {
+        content: '';
+        position: absolute;
+        top: calc(((1em * 1.5) / 2) + 1px);
+        left: 0;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--Custom-Colors-CC-110);
+      }
+    }
+
+    // Вложенный UL
+    & > ul {
+      padding-inline-start: 56px;
+
+      & > ol {
+        padding-inline-start: 14px;
+      }
+    }
+
+    // Вложенный OL
+    & > ol {
+      padding-inline-start: 48px;
+
+      & > ul {
+        padding-inline-start: 32px;
+      }
+    }
+  }
+
+  ol {
+    list-style: none;
+    counter-reset: num;
+
+    & > li {
+      position: relative;
+      counter-increment: num;
+      padding-left: 29px;
+
+      &::before {
+        content: counter(num) '.';
+        margin-left: -22px;
+        margin-right: 8px;
+      }
+    }
+
+    // Вложенный OL
+    & > ol {
+      padding-inline-start: 24px;
+      counter-reset: num2; // сбрасываем счетчик из-за структуры верстки списков
+
+      & > li {
+        counter-increment: num2;
+        &::before {
+          content: counter(num) '.' counter(num2) '.';
+        }
+      }
+
+      & > ol {
+        padding-inline-start: 24px;
+        counter-reset: num3; // сбрасываем счетчик из-за структуры верстки списков
+
+        & > li {
+          counter-increment: num3;
+          &::before {
+            content: counter(num) '.' counter(num2) '.' counter(num3) '.';
+          }
+        }
+      }
+
+      & > ul {
+        padding-inline-start: 42px;
+      }
+    }
+
+    // Вложенный UL
+    & > ul {
+      padding-inline-start: 42px;
+    }
+  }
+
+  blockquote {
+    margin-top: 12px;
+    margin-bottom: 18px;
+    font-style: italic;
+    border-left: 10px solid var(--Custom-Colors-CC-20);
+    display: block;
+    margin-inline-start: 0;
+    margin-inline-end: 32px;
+    padding: 6px 0 6px 32px;
+  }
+
+  b,
+  strong {
+    font-weight: bold;
+  }
+
+  a {
+    transition: color 0.3s linear;
+
+    &:hover {
+      color: var(--Custom-Colors-CC-80);
+    }
+    &:active {
+      color: var(--Custom-Colors-CC-100);
+    }
+  }
+
+  u {
+    font-size: inherit !important;
+  }
+
+  i {
+    font-style: italic;
+  }
+
+  @media (max-width: $tablet) {
+    @include Small--Title-2;
+
+    h2 {
+      @include Small--Title-1;
+    }
+  }
+}

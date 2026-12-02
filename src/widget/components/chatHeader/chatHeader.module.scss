@@ -1,0 +1,51 @@
+.header {
+  flex: none;
+  width: 100%;
+  padding: calc(32px + env(safe-area-inset-top))
+    calc(32px + env(safe-area-inset-right)) 0
+    calc(32px + env(safe-area-inset-left));
+  z-index: 1;
+
+  @media (max-width: $tablet) {
+    padding: calc(10px + env(safe-area-inset-top))
+      calc(16px + env(safe-area-inset-right)) 0
+      calc(10px + env(safe-area-inset-left));
+  }
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  > :first-child {
+    width: auto;
+  }
+}
+
+.botInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 12px 20px;
+  background: var(--scenario-red);
+  border-radius: 16px;
+  color: var(--Basic-Colors-BC-white);
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  font-size: 24px;
+}
+
+.botName {
+  font-weight: 700;
+}
+
+.botStatus {
+  color: #a7f3d0;
+  font-size: 0.8rem;
+}

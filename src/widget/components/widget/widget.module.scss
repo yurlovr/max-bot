@@ -1,0 +1,47 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--basic-colors-bc-dark-blur-bg);
+  backdrop-filter: blur(20px);
+  z-index: 1;
+
+  @media (min-width: ($tablet + 1px)) {
+    background: var(--Custom-Colors-CC-10);
+    backdrop-filter: none;
+  }
+}
+
+.layout {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: $desktop-widget-width;
+  max-height: $desktop-widget-height;
+  display: flex;
+  flex-direction: column;
+  row-gap: 16px;
+  background-color: var(--Custom-Colors-CC-10);
+  border-radius: 48px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+
+  @media (min-width: ($tablet + 1px)) {
+    max-width: none;
+    max-height: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  @media (max-width: $tablet) {
+    max-width: $mobile-widget-width;
+    height: $mobile-widget-height;
+    border-radius: 0;
+    max-height: 100%;
+  }
+}

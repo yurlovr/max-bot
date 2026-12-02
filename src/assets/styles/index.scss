@@ -1,0 +1,51 @@
+@use 'reset.css';
+@use 'fonts.css';
+@use 'vars' as *;
+
+html,
+body {
+  padding: 0;
+  margin: 0;
+  font-family: $main-font-family;
+  font-display: swap;
+  width: 100%;
+  height: 100%;
+  font-size: 14px;
+  line-height: 1.57;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  text-decoration: none;
+  cursor: pointer;
+  color: inherit;
+  transition: color 0.3s linear;
+  &:hover {
+    color: inherit;
+  }
+}
+
+button {
+  font-family: $main-font-family;
+}
+
+button {
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  font-size: inherit;
+  font-family: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-transform: inherit;
+  font-variant-numeric: lining-nums;
+  &:hover {
+    cursor: pointer;
+  }
+}
+

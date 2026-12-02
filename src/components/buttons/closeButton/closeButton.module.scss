@@ -1,0 +1,19 @@
+.closeButton {
+  width: 32px;
+  height: 32px;
+  color: var(--Custom-Colors-CC-60);
+  transition: color 0.3s linear;
+
+  &:hover {
+    color: var(--Custom-Colors-CC-80);
+  }
+
+  &:active {
+    color: var(--Custom-Colors-CC-90);
+  }
+}
+
+.icon {
+  width: 32px;
+  height: 32px;
+}

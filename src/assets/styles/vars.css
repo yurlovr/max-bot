@@ -1,0 +1,30 @@
+.vars {
+  --scenario-red: #b81c22;
+  --scenario-red-hover: #9a151a;
+  --scenario-gold: #f49f0a;
+  --scenario-button-hover: rgba(244, 159, 10, 0.1);
+  --scenario-border: #e8e2d8;
+
+  --Basic-Colors-BC-PK: #32FF03;
+  --Basic-Colors-BC-black: #000;
+  --Basic-Colors-BC-white: #FFF;
+  --basic-colors-bc-white-64: rgba(255, 255, 255, 0.64);
+  --basic-colors-bc-dark-blur-bg: rgba(0, 0, 0, 0.50);
+
+  --Custom-Colors-CC-10: #f5f0e6;
+  --Custom-Colors-CC-20: #f4ece1;
+  --Custom-Colors-CC-30: #f4ece1;
+  --Custom-Colors-CC-40: #e8e2d8;
+  --Custom-Colors-CC-50: #7a7a7a;
+  --Custom-Colors-CC-60: #b81c22;
+  --Custom-Colors-CC-70: #b81c22;
+  --Custom-Colors-CC-80: #b81c22;
+  --Custom-Colors-CC-90: #9a151a;
+  --Custom-Colors-CC-100: #9a151a;
+  --Custom-Colors-CC-110: #2c2c2c;
+  --custom-colors-cc-3040: #f4ece1;
+
+  --Gradient-footer-GR-large: linear-gradient(180deg, rgba(245, 240, 230, 0.00) 4.17%, #f5f0e6 72.92%);
+  --Gradient-footer-GR-mob: linear-gradient(180deg, rgba(245, 240, 230, 0.00) 4.17%, #f5f0e6 72.92%);
+  --Gradient-img-preloader: linear-gradient(90deg, #e8e2d8 0%, #f4ece1 100%);
+}

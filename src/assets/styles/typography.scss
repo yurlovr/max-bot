@@ -1,0 +1,94 @@
+@use 'vars' as *;
+
+@mixin Large--Title-1 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 32px;
+}
+
+@mixin Large--Title-2 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 28px;
+}
+
+@mixin Large--Title-3 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 24px;
+}
+
+@mixin Large--Title-4 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@mixin Large--Title-5 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+@mixin Large--Title-6 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@mixin Large--OVERLINE {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 14px;
+  text-transform: uppercase;
+}
+
+@mixin Small--Title-1 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+}
+
+@mixin Small--Title-2 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 20px;
+}
+
+@mixin Small--Title-3 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+@mixin Small--Title-4 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 15px;
+}
+
+@mixin Small--Title-5 {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
+@mixin Small--OVERLINE {
+  font-family: var(--font-golos-text), sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 12px;
+  text-transform: uppercase;
+}

@@ -1,0 +1,29 @@
+$main-font-family:
+  var(--font-golos-text),
+  sans-serif,
+  -apple-system,
+  BlinkMacSystemFont,
+  Segoe UI,
+  Roboto,
+  Oxygen,
+  Ubuntu,
+  Cantarell,
+  Fira Sans,
+  Droid Sans,
+  Helvetica Neue,
+  sans-serif;
+
+// MAX CONTENT WIDTH:
+$desktop-widget-width: 1200px;
+
+
+$mobile-widget-width: 100%;
+
+// MAX CONTENT HEIGHT:
+$desktop-widget-height: 980px;
+
+$mobile-widget-height: 100%;
+
+// BREAKPOINTS:
+$tablet: 1199px;
+$mobile: 767px;
