@@ -1,0 +1,49 @@
+# Бот подсказывает нажать кнопку «Старт», которая открывает мини-приложение:
+# после нажатия «Начать» и в ответ на любое сообщение пользователя в личном чате.
+#
+# Запускается по расписанию и вручную. Задание на серверах GitHub живёт не дольше
+# шести часов, поэтому бот останавливается сам через 350 минут. Токен хранится
+# в секрете репозитория MAX_BOT_TOKEN (Settings → Secrets and variables → Actions).
+name: Bot
+
+on:
+  schedule:
+    # 10:00 при UTC+5: расписание в Actions задаётся по UTC.
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+
+# Разрешения, которые нужны actions/checkout.
+permissions:
+  contents: read
+
+# Два бота на одном токене одновременно не нужны.
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    # Чуть меньше предельных шести часов на задание.
+    timeout-minutes: 355
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: bot/package-lock.json
+
+      - run: npm ci
+        working-directory: bot
+
+      # Сборка включает проверку типов.
+      - run: npm run build
+        working-directory: bot
+
+      - run: node dist/index.js
+        working-directory: bot
+        env:
+          MAX_BOT_TOKEN: ${{ secrets.MAX_BOT_TOKEN }}
+          MAX_BOT_LIFETIME_MINUTES: '350'

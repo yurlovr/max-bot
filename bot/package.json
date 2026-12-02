@@ -1,0 +1,22 @@
+{
+  "name": "max-miniapp-bot",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Бот MAX, который подсказывает нажать кнопку «Старт» и открыть мини-приложение.",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@maxhub/max-bot-api-client-ts": "^1.1.0",
+    "undici": "^8.14.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "~7.0.2"
+  }
+}
